@@ -14,7 +14,7 @@ License: **PolyForm Noncommercial 1.0.0** (`LICENSE`). Source-available, not OSI
 
 ## How to work here
 
-- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. `nix/node-24` is the newer major CI also runs. Playwright's browsers are built for the runner's glibc, so their system libraries stay `npx playwright install --with-deps` (a Nix `LD_LIBRARY_PATH` makes those browsers fail to start). The browser smoke job uses the runner's Node 22, not the Nix shell: Nix's `ldd` cannot see those libraries, so Firefox and WebKit fail the host check. Run `nix develop ./nix/reference-env -c npm test`. Each `flake.lock` is committed; Dependabot updates it.
+- Reference environment: `nix/reference-env` (Node.js 22) is binding for build and test. `nix/node-24` is the newer major CI also runs. Playwright's browsers are built for the runner's glibc, so their system libraries stay `npx playwright install --with-deps` (a Nix `LD_LIBRARY_PATH` makes those browsers fail to start). The browser smoke job uses the runner's Node 22, not the Nix shell: Nix's `ldd` cannot see those libraries, so Firefox and WebKit fail the host check. Run `nix develop ./nix/reference-env -c npm test`. Each `flake.lock` is committed; Dependabot updates it. `-c` takes a single executable, so use `bash -c '...'` for shell syntax.
 - README.md is the public face. SPEC.md is the product. This file is for the agent.
 - The avatar is a figure a host summons, not a control for one kind of UI. It does not implement a panel or a chat. A host may use the resting form as a button that opens a panel; that is one integration, not the product. The included demo is a host, specified in SPEC.md section 12. Do not build the chat into the figure.
 - Motions run summoned (the swoop into idle), idle, working, applied, dismissed. Working pulses the face between focused and determined. Dismissed uses the resting face. Applied spins; the new look appears while the back faces the viewer. A roll changes the hue and one or two of body, expression, clothes, tool, and extra. The sit-out, the locks, the absent streaks, and the chances are SPEC.md section 6. Follow that section. The first look is the android with no clothes, no tool, and no extra. Rollable expressions are neutral, curious, pleased, surprised, and wink.
@@ -42,6 +42,12 @@ License: **PolyForm Noncommercial 1.0.0** (`LICENSE`). Source-available, not OSI
 - **Never force-push** or rewrite pushed history; do not delete tags.
 - **No comments, reviews, label changes, closes or merges on other people's issues and PRs** unless the maintainer asked for it in the session. Exception: Dependabot PRs (see below). Opening issues for your own findings and closing them with your own commits (`Closes #n`) is fine.
 - **Never write the skip-CI token** (the word `skip` and `ci` in square brackets, or any of its variants) in a commit message, not even quoted or explained: GitHub then skips CI for that push and no release is cut. Only `release.py` puts it in its own release commits.
+
+### Verify before claiming
+
+- Run the command and cite its actual output; do not infer a result from reading code. For a bug fix, check that the test fails without the fix. State explicitly what could not be verified instead of implying it passed.
+- After any push, run `git rev-list --count origin/<branch>..HEAD` and report the branch as pushed only when it prints `0`.
+- Before `git reset --hard` or `git rebase`, record `git rev-parse HEAD`, so committed work is not lost.
 
 ### Versions and releases
 
